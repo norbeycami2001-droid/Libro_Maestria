@@ -215,10 +215,10 @@ El diseño descrito en la Sección \ref{sec:diseno_jerarquia} se materializó co
 
 \subsubsection{Creación del Tag Provider y estructura de carpetas}
 
-Dentro del Designer de Ignition se creó un único Tag Provider \cite{ignition_tags}, llamado \texttt{UNS\_Molinera}, sobre el cual se construyó la carpeta raíz de la jerarquía. Esa carpeta reproduce, nivel por nivel, la estructura Enterprise-Site-Area-Line-Cell presentada en la Figura \ref{fig:uns_estructura}: \texttt{Molinera} en la raíz, \texttt{Colombia} como Site, \texttt{Empaque Maíz} y \texttt{Empaque Trigo} como Area, cada una con sus líneas \texttt{A} y \texttt{B}, y dentro de cada línea las carpetas correspondientes a las Empacadoras y la Enfardadora. La Figura \ref{fig:tag_browser} muestra el árbol resultante en el Tag Browser de Ignition, dentro del Tag Provider \texttt{UNS\_Molinera}, con la jerarquía completa de las dos áreas de empaque y sus líneas de producción, como referencia comparable con el diseño de la Figura \ref{fig:uns_estructura}.
+Dentro del Designer de Ignition se creó un único Tag Provider \cite{ignition_tags}, llamado \texttt{UNS\_Molinera}, sobre el cual se construyó la carpeta raíz de la jerarquía. Esa carpeta reproduce, nivel por nivel, la estructura Enterprise-Site-Area-Line-Cell presentada en la Figura \ref{fig:uns_estructura}: \texttt{Molinera} en la raíz, \texttt{Colombia} como Site, \texttt{Empaque Maíz} y \texttt{Empaque Trigo} como Area, cada una con sus líneas \texttt{A} y \texttt{B}, y dentro de cada línea las carpetas correspondientes a las Empacadoras y la Enfardadora. La Figura \ref{fig:tag_browser} muestra el árbol resultante en el Tag Browser de Ignition, dentro del Tag Provider \texttt{UNS\_Molinera}, con las dos áreas de empaque y sus líneas de producción, y una de las líneas desplegada hasta sus celdas y las instancias de los UDT, como referencia comparable con el diseño de la Figura \ref{fig:uns_estructura}.
 
 \begin{figure}[H]
-\centerline{\includegraphics[width=9cm]{Figuras/UNS_Molinera.png}}
+\centerline{\includegraphics[width=5.5cm]{Figuras/UNS_Molinera.png}}
 \vspace{0.2cm}
 \caption{Árbol de tags en el Tag Browser de Ignition, dentro del Tag Provider \texttt{UNS\_Molinera}, con la jerarquía completa Enterprise-Site-Area-Line-Cell, correspondiente a la estructura diseñada en la Figura \ref{fig:uns_estructura}.}
 \label{fig:tag_browser}

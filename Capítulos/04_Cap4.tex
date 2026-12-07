@@ -385,16 +385,17 @@ El acceso a \texttt{mes\_core} se hace con un rol de PostgreSQL creado para \tex
 necesitan sus Tools y su Resource (las seis principales de la Tabla~\ref{tab:tools_historico},
 \texttt{run}, \texttt{schedule}, \texttt{workorder}, \texttt{statehistory},
 \texttt{counthistory} y \texttt{standardrate}, junto con sus tablas auxiliares de catálogo) y
-sin ningún permiso de escritura. El registro de auditoría del propio MES queda fuera del
-alcance: no está documentado con \texttt{COMMENT ON}, el rol de conexión no tiene
-\texttt{SELECT} sobre él y ninguna operación del servidor lo consulta. Esta exclusión se
-verificó contra la base real: una consulta del rol de conexión sobre ese registro devuelve un error de permiso
+sin ningún permiso de escritura. La tabla \texttt{audit\_events}, el registro de auditoría
+nativo de Ignition, queda fuera del alcance: no está documentada con \texttt{COMMENT ON}, el
+rol de conexión no tiene \texttt{SELECT} sobre ella y ninguna operación del servidor la
+consulta. Esta exclusión se verificó contra la base real: una consulta del rol de conexión
+sobre \texttt{audit\_events} devuelve un error de permiso
 denegado, igual que cualquier intento de escritura (por ejemplo, un \texttt{DELETE}) sobre las
 tablas permitidas.
 
 \texttt{query\_table} es la Tool más flexible de las seis y por eso concentra la mayoría de las
 restricciones adicionales. El parámetro \texttt{table} solo admite una de las tablas en
-alcance (el registro de auditoría se rechaza explícitamente aunque se pida por nombre), y los
+alcance (\texttt{audit\_events} se rechaza explícitamente aunque se pida por nombre), y los
 filtros se validan columna por columna contra el esquema real de esa tabla antes de construir
 la consulta, en vez de aceptarse como texto libre. Los nombres de tabla y de columna se arman
 como identificadores parametrizados, nunca por interpolación de cadenas, y el número de filas
