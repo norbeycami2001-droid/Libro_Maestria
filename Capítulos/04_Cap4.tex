@@ -215,13 +215,11 @@ real del Tag Provider.
 
 Tal como se decidió en la Sección~\ref{seleccionmecanismo}, el servidor \texttt{uns-mcp}
 usa exclusivamente transporte STDIO, sin exponer ningún puerto de red. Se implementó en
-Python con la versión 2.2.0 del SDK oficial de MCP y se registró en la configuración de
-Claude Desktop (\texttt{claude\_desktop\_config.json}) bajo la clave \texttt{uns-mcp}.
+Python con la versión 2.2.0 del SDK oficial de MCP y se registró en la configuración del
+cliente MCP (Claude Desktop) como \texttt{uns-mcp}.
 
 La dirección del Gateway y el nombre del proyecto de Ignition no están escritos en el código:
-se leen de variables de entorno (\texttt{UNS\_GATEWAY\_URL} y \texttt{UNS\_PROJECT\_NAME},
-con \texttt{http://localhost:9588} y \texttt{dau\_fc\_demo} como valores por defecto), de
-manera que el mismo servidor puede apuntar a otra instancia de Ignition sin modificar el
+se leen de variables de entorno, de manera que el mismo servidor puede apuntar a otra instancia de Ignition sin modificar el
 código fuente.
 
 \subsubsection{Implementación del servidor MCP}
