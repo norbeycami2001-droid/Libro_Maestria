@@ -36,7 +36,7 @@ Este proceso se ejecuta siempre dentro del contexto de una orden de producción 
 
 \subsection{Adquisición de datos}
 
-La infraestructura de adquisición de datos de las áreas de empaque se basa en una arquitectura distribuida de controladores industriales que capturan información operativa en tiempo real y la transmiten hacia el centro de control. La Figura \ref{fig:arquitectura_iiot} ilustra esta arquitectura IIoT para las dos áreas del caso de estudio.
+La infraestructura de adquisición de datos de las áreas de empaque se basa en controladores industriales que capturan información operativa en tiempo real y la transmiten hacia el centro de control. La Figura \ref{fig:arquitectura_iiot} ilustra esta arquitectura IIoT para las dos áreas del caso de estudio.
 
 \begin{figure}[H]
     \centering
@@ -45,37 +45,7 @@ La infraestructura de adquisición de datos de las áreas de empaque se basa en 
     \label{fig:arquitectura_iiot}
 \end{figure}
 
-\subsubsection{Datos capturados en planta}
-
-\begin{enumerate}
-    \item \textbf{Empacadoras:} cada una cuenta con un PLC Omron dedicado que gestiona su lógica de control y captura las siguientes variables:
-    \begin{itemize}
-        \item \textbf{Conteo de bolsas producidas:} contador acumulado de unidades empacadas.
-        \item \textbf{Tiempo de ciclo:} tiempo requerido para completar el empaque de una unidad.
-        \item \textbf{Estado de la máquina:} marcha, paro, alarma o mantenimiento.
-    \end{itemize}
-    Como cada línea dispone de dos empacadoras, cada área cuenta con cuatro PLCs Omron.
-
-    \item \textbf{Enfardadoras:} a diferencia de las empacadoras, solo se tiene acceso a sus señales de entrada/salida (I/O), que proporcionan:
-    \begin{itemize}
-        \item \textbf{Conteo de bolsas entrantes:} señal de pulsos que registra las bolsas que ingresan a la enfardadora.
-        \item \textbf{Estado de actividad:} señal digital que indica si está activa o inactiva.
-        \item \textbf{Conteo de fardos producidos:} contador de fardos completos generados.
-    \end{itemize}
-\end{enumerate}
-
-\subsubsection{Transmisión de datos: red de campo y capa Edge}
-
-Dentro de cada área, los PLCs Omron de las empacadoras se comunican mediante \textbf{Modbus TCP} hacia un switch local, que a su vez los conecta a un \textbf{PLC IIoT (Weidmüller)}. Las señales I/O de las enfardadoras, en cambio, se conectan de forma directa a este mismo PLC IIoT, sin pasar por el switch. El PLC IIoT actúa como concentrador de datos (\textit{Data Gateway}) de toda el área, y cumple las siguientes funciones:
-
-\begin{itemize}
-    \item Adquiere la información de los cuatro PLCs Omron y las dos enfardadoras.
-    \item Normaliza y estructura los datos según un formato estándar.
-    \item Realiza \textit{buffering} local para garantizar la entrega confiable ante fallas de red.
-    \item Transmite los datos consolidados hacia el centro de control mediante el protocolo \textbf{OPC UA}, a través de un segundo switch que enruta el tráfico de ambas áreas.
-\end{itemize}
-
-El protocolo OPC UA se utiliza como medio de comunicación entre los PLCs IIoT y el centro de control gracias a su interoperabilidad entre fabricantes, su seguridad mediante cifrado y autenticación, y su modelado orientado a objetos, que facilita la organización jerárquica de la información.
+En cada línea, las dos empacadoras y la enfardadora entregan sus datos a PLCs industriales. Las empacadoras reportan el conteo de bolsas producidas, el tiempo de ciclo y el estado de la máquina (marcha, paro, alarma o mantenimiento); la enfardadora reporta el conteo de bolsas que ingresan, el conteo de fardos producidos y su estado de actividad. Los PLCs de cada área concentran esta información y la envían al centro de control mediante protocolos industriales estándar: Modbus TCP en la red de campo y OPC UA hacia el centro de control, este último por su interoperabilidad entre fabricantes, su seguridad mediante cifrado y autenticación, y su modelado orientado a objetos, que facilita la organización jerárquica de la información.
 
 \subsection{Centro de control}
 
