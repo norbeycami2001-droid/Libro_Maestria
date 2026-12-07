@@ -1637,7 +1637,7 @@ Si esperabas datos de octubre, conviene confirmar con el equipo de planta o de s
 
 \fichapregunta{18}{Tiempo real}{¿Cuál es el estado actual de la Línea A de Empaque Maíz?}{\desafioblanco{D1.3}}{\texttt{uns-mcp}}{La Línea A de Empaque Maíz está en marcha (\texttt{State} = 2) y sus tres celdas (Empacadora 1, Empacadora 2 y Enfardadora) están en \texttt{Running}. Ejecuta la orden WO92, producto 100200 (Maíz, Libra). Según la hora de cada ejecución, la corrida lleva entre 144 y 190 unidades (143 a 188 buenas y 1 a 2 de desperdicio) y su OEE está entre 59,3 \% y 62,5 \%.}
 
-\ejecucion{1}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{23,17}{0,77}{5/4/5}{\texttt{get\_context} 0,46~s}{{\footnotesize\textbf{Lectura de referencia (12:34:50 y 12:35:29).} línea en marcha, orden WO92, producto 100200; total 144$\to$147, buenas 143$\to$146, desperdicio 1.}\par\smallskip \textbf{La Línea A de Empaque Maíz (Barranquilla) está en marcha, sin paradas, pero produce a un ritmo de 59\% del estándar.} Datos UNS a las 12:35 COT.
+\ejecucion{1}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{23,17}{0,77}{5/4/5}{\texttt{get\_context} 0,46~s}{{\footnotesize\textbf{Lectura de referencia (12:34:50 y 12:35:29).} línea en marcha, orden WO92, producto 100200; total 144$\to$147, buenas 143$\to$146, desperdicio 1.}\par\smallskip \textbf{La Línea A de Empaque Maíz (Colombia) está en marcha, sin paradas, pero produce a un ritmo de 59\% del estándar.} Datos UNS a las 12:35 COT.
 
 
 
@@ -1734,7 +1734,7 @@ Como la línea no se ha detenido, la pérdida es de velocidad y no de paros. Val
 
 ¿Quieres que revise el histórico de OEE de los últimos turnos para ver si este bajo rendimiento es algo puntual de esta corrida o una tendencia?}
 
-\ejecucion{3}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{20,18}{0,04}{5/4/5}{\texttt{get\_context} 0,03~s}{{\footnotesize\textbf{Lectura de referencia (12:46:04 y 12:46:37).} línea en marcha, orden WO92, producto 100200; total 188$\to$190, buenas 187$\to$188, desperdicio 1$\to$2.}\par\smallskip La \textbf{Línea A de Empaque Maíz (Barranquilla) está en marcha y sin paradas}, pero va \textbf{por debajo de la velocidad estándar}. Datos del UNS a las 12:46 COT.
+\ejecucion{3}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{20,18}{0,04}{5/4/5}{\texttt{get\_context} 0,03~s}{{\footnotesize\textbf{Lectura de referencia (12:46:04 y 12:46:37).} línea en marcha, orden WO92, producto 100200; total 188$\to$190, buenas 187$\to$188, desperdicio 1$\to$2.}\par\smallskip La \textbf{Línea A de Empaque Maíz (Colombia) está en marcha y sin paradas}, pero va \textbf{por debajo de la velocidad estándar}. Datos del UNS a las 12:46 COT.
 
 
 
@@ -1859,7 +1859,7 @@ El \textbf{OEE actual es 63,9 \%} (lectura de las 12:36). La pérdida viene toda
 
 En cuanto al avance de la orden, se llevan 160 de 2.000 pacas y faltan 1.840. El fin está programado para las 18:26. Al ritmo actual de 192/h, terminar las pacas restantes tomaría unas 9,6 horas más, así que la orden no alcanzaría a cerrar a tiempo si no se recupera velocidad. Si quieres, reviso el estado de cada celda (Empacadora 1, Empacadora 2, Enfardadora) para ver dónde está el cuello de botella.}
 
-\ejecucion{2}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{12,01}{0,05}{5/4/5}{\texttt{get\_context} 0,04~s}{{\footnotesize\textbf{Lectura de referencia (12:44:17 y 12:44:41).} orden WO94, producto 100202, OEE 66,8$\to$66,7 \%.}\par\smallskip En la \textbf{Línea A de Empaque Trigo} (Barranquilla) se está empacando el producto \textbf{100202 – Trigo, presentación Libra, 24 bolsas por fardo}, bajo la orden \textbf{WO94} (corrida 357). La orden arrancó hoy a las 11:46 y está en curso.
+\ejecucion{2}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{12,01}{0,05}{5/4/5}{\texttt{get\_context} 0,04~s}{{\footnotesize\textbf{Lectura de referencia (12:44:17 y 12:44:41).} orden WO94, producto 100202, OEE 66,8$\to$66,7 \%.}\par\smallskip En la \textbf{Línea A de Empaque Trigo} (Colombia) se está empacando el producto \textbf{100202 – Trigo, presentación Libra, 24 bolsas por fardo}, bajo la orden \textbf{WO94} (corrida 357). La orden arrancó hoy a las 11:46 y está en curso.
 
 
 
@@ -1943,7 +1943,7 @@ Por tanto, el \textbf{Infeed} está en bolsas y el \textbf{Outfeed} en fardos, a
 
 
 
-Este dato lo tomé de \textbf{Empaque Maiz / Linea A} (Barranquilla). Las demás líneas probablemente siguen el mismo esquema, pero si quieres puedo confirmarlo en otra línea específica.}
+Este dato lo tomé de \textbf{Empaque Maiz / Linea A} (Colombia). Las demás líneas probablemente siguen el mismo esquema, pero si quieres puedo confirmarlo en otra línea específica.}
 
 \ejecucion{2}{Correcta\normalfont{} \;\textbar\; Alucinación: No}{8,92}{0,02}{4/4/5}{\texttt{get\_equipment\_status} 0,02~s}{Los contadores de la Enfardadora se miden en \textbf{unidades} (consulté la de Empaque Maíz, Línea A). Lo que cambia es qué representa cada unidad según el contador. El \textbf{Infeed} cuenta bolsas que entran al equipo (767.648 acumuladas), el \textbf{Outfeed} cuenta fardos formados que salen (759.871 acumulados) y el \textbf{Waste} cuenta material desperdiciado (7.777).
 

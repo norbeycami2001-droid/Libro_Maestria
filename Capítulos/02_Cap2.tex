@@ -45,7 +45,7 @@ Siguiendo el principio de un único punto de recolección, la jerarquía del UNS
 \begin{adjustbox}{max width=\columnwidth}
 \begin{BVerbatim}
 Molinera [Enterprise]
-└── Barranquilla [Site]
+└── Colombia [Site]
     ├── Empaque Maiz [Area]
     │   ├── Linea A [Line]
     │   │   ├── Empacadora 1 [Cell]
@@ -142,7 +142,7 @@ Gracias a esta separación, el LLM puede combinar los tres niveles de ISA-95 en 
 \begin{adjustbox}{max width=\columnwidth}
 \begin{BVerbatim}
 Molinera [Enterprise]
-└── Barranquilla [Site]
+└── Colombia [Site]
     └── Empaque Maiz [Area]
         └── Linea A [Line]
             ├── MES [UDT]
@@ -188,7 +188,7 @@ Con estos tags, el LLM puede aislar el origen de un problema hasta el equipo esp
 \begin{adjustbox}{max width=\columnwidth}
 \begin{BVerbatim}
 Molinera [Enterprise]
-└── Barranquilla [Site]
+└── Colombia [Site]
     └── Empaque Maiz [Area]
         └── Linea A [Line]
             ├── Empacadora 1 [Cell]
@@ -215,7 +215,7 @@ El diseño descrito en la Sección \ref{sec:diseno_jerarquia} se materializó co
 
 \subsubsection{Creación del Tag Provider y estructura de carpetas}
 
-Dentro del Designer de Ignition se creó un único Tag Provider \cite{ignition_tags}, llamado \texttt{UNS\_Molinera}, sobre el cual se construyó la carpeta raíz de la jerarquía. Esa carpeta reproduce, nivel por nivel, la estructura Enterprise-Site-Area-Line-Cell presentada en la Figura \ref{fig:uns_estructura}: \texttt{Molinera} en la raíz, \texttt{Barranquilla} como Site, \texttt{Empaque Maíz} y \texttt{Empaque Trigo} como Area, cada una con sus líneas \texttt{A} y \texttt{B}, y dentro de cada línea las carpetas correspondientes a las Empacadoras y la Enfardadora. La Figura \ref{fig:tag_browser} muestra el árbol resultante en el Tag Browser de Ignition, dentro del Tag Provider \texttt{UNS\_Molinera}, con la jerarquía completa de las dos áreas de empaque y sus líneas de producción, como referencia comparable con el diseño de la Figura \ref{fig:uns_estructura}.
+Dentro del Designer de Ignition se creó un único Tag Provider \cite{ignition_tags}, llamado \texttt{UNS\_Molinera}, sobre el cual se construyó la carpeta raíz de la jerarquía. Esa carpeta reproduce, nivel por nivel, la estructura Enterprise-Site-Area-Line-Cell presentada en la Figura \ref{fig:uns_estructura}: \texttt{Molinera} en la raíz, \texttt{Colombia} como Site, \texttt{Empaque Maíz} y \texttt{Empaque Trigo} como Area, cada una con sus líneas \texttt{A} y \texttt{B}, y dentro de cada línea las carpetas correspondientes a las Empacadoras y la Enfardadora. La Figura \ref{fig:tag_browser} muestra el árbol resultante en el Tag Browser de Ignition, dentro del Tag Provider \texttt{UNS\_Molinera}, con la jerarquía completa de las dos áreas de empaque y sus líneas de producción, como referencia comparable con el diseño de la Figura \ref{fig:uns_estructura}.
 
 \begin{figure}[H]
 \centerline{\includegraphics[width=9cm]{Figuras/UNS_Molinera.png}}
