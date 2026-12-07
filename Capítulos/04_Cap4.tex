@@ -42,7 +42,7 @@ Antes de construir los endpoints hubo que resolver un punto previo. El Capítulo
 
 Cada unidad se validó con los valores reales del Tag Provider: los tiempos de la corrida (\texttt{RunTime}, \texttt{PlannedDowntime} y \texttt{UnplannedDowntime}) quedaron en segundos, porque su suma coincide con el tiempo transcurrido desde el inicio de la corrida. \texttt{StandardRate} y \texttt{ScheduledRate} quedaron en \texttt{unidades/min}, porque al multiplicar \texttt{StandardRate} por el tiempo de marcha en minutos se obtiene exactamente el \texttt{TargetCount}. \texttt{Infeed},
 \texttt{Outfeed} y \texttt{Waste} quedaron en \texttt{unidades} y documentados como contadores acumulados, porque solo crecen mientras el equipo está en marcha y permanecen fijos cuando está detenido. La unidad es la propia de cada equipo: bolsas en la Empacadora y fardos en la Enfardadora y en la línea, que comparten el mismo contador. En los tags de estado (\texttt{Status} en \texttt{Edge} y \texttt{State} en \texttt{Line}), la \texttt{Documentation} incluye además el diccionario de códigos
-(0 = indefinido, 1 = detenido, 2 = en marcha), que es el mismo que usa el histórico en \texttt{mes\_core.statereason}. Así el LLM no tiene que deducir la unidad de un valor ni el significado de un código numérico.
+(0 = indefinido, 1 = detenido, 2 = en marcha), que es el mismo que usa el histórico del MES. Así el LLM no tiene que deducir la unidad de un valor ni el significado de un código numérico.
 
 \begin{figure}[H]
 \centerline{\includegraphics[width=15cm]{Figuras/tag_documentado_designer.png}}
@@ -285,7 +285,9 @@ Antes de diseñar las operaciones del servidor, se aplicó a \texttt{mes\_core} 
 (Sección~\ref{modeladosemantico}): anotar el significado del dato en su propia fuente. En PostgreSQL ese lugar es el catálogo del motor, mediante \texttt{COMMENT ON TABLE} y \texttt{COMMENT ON COLUMN} sobre las tablas y columnas relevantes de \texttt{mes\_core}. Una columna de PostgreSQL no tiene un campo nativo para la unidad de ingeniería, así que la unidad se incluye dentro del mismo comentario con un formato fijo que el servidor reconoce: la descripción, seguida de la frase ``\emph{Unidad: \textless unidad \textgreater}.'' cuando aplica. Por ejemplo, la columna \texttt{oee} de la tabla \texttt{run} está documentada en la propia base como ``\emph{Eficiencia global del equipo (OEE), resultado de multiplicar disponibilidad, rendimiento y calidad. Unidad: fracción 0-1.}'', y \texttt{mes-history-mcp} separa automáticamente la descripción de la unidad al construir sus respuestas.
 
 Sobre esa base semántica se diseñaron seis Tools y un Resource, cada uno respaldado solo por
-las tablas de \texttt{mes\_core} que necesita. La Tabla~\ref{tab:tools_historico} los resume.
+las tablas de \texttt{mes\_core} que necesita. La Tabla~\ref{tab:tools_historico} los resume con
+las tablas principales que consulta cada uno; además de ellas, las Tools se apoyan en tablas
+auxiliares de catálogo del MES que no se detallan en este documento.
 
 \begin{table}[H]
 \centering
@@ -300,21 +302,17 @@ las tablas de \texttt{mes\_core} que necesita. La Tabla~\ref{tab:tools_historico
 \texttt{get\_oee\_history} & \texttt{area}, \texttt{line}, \texttt{date\_from},
 \texttt{date\_to}, \texttt{granularity} (opcional) & \texttt{run}, \texttt{schedule} \\
 \texttt{get\_downtime\_events} & \texttt{area}, \texttt{line}, \texttt{date\_from},
-\texttt{date\_to}, \texttt{granularity} (opcional) & \texttt{statehistory},
-\texttt{statereason} \\
+\texttt{date\_to}, \texttt{granularity} (opcional) & \texttt{statehistory} \\
 \texttt{get\_production\_}\allowbreak\texttt{orders} & \texttt{area}, \texttt{line},
-\texttt{date\_from}, \texttt{date\_to} & \texttt{workorder}, \texttt{schedule},
-\texttt{productcode} \\
-\texttt{get\_standard\_rate} & \texttt{area}, \texttt{line} & \texttt{standardrate},
-\texttt{productcode} \\
+\texttt{date\_from}, \texttt{date\_to} & \texttt{workorder}, \texttt{schedule} \\
+\texttt{get\_standard\_rate} & \texttt{area}, \texttt{line} & \texttt{standardrate} \\
 \texttt{get\_count\_history} & \texttt{area}, \texttt{line}, \texttt{date\_from},
 \texttt{date\_to}, \texttt{count\_type} (opcional), \texttt{cell} (opcional),
-\texttt{granularity} (opcional) & \texttt{counthistory}, \texttt{counttag},
-\texttt{counttype}, \texttt{node} \\
+\texttt{granularity} (opcional) & \texttt{counthistory} \\
 \texttt{query\_table} & \texttt{table}, \texttt{filters} (opcional),
-\texttt{date\_from}/\texttt{date\_to} (opcional), \texttt{limit} (opcional) & Una de las 13
-tablas en alcance, según \texttt{table} \\
-\texttt{mes-history://schema} (Resource) & Ninguno & Las 13 tablas en alcance (catálogo) \\
+\texttt{date\_from}/\texttt{date\_to} (opcional), \texttt{limit} (opcional) & Una de las tablas en
+alcance, según \texttt{table} \\
+\texttt{mes-history://schema} (Resource) & Ninguno & Las tablas en alcance (catálogo) \\
 \hline
 \end{tabular}
 \end{table}
@@ -383,21 +381,20 @@ los intervalos omitidos, y se trunca a 1000 filas.
 \subsubsection{Alcance y seguridad}
 \label{alcanceseguridadhistorico}
 
-El acceso a \texttt{mes\_core} se hace con un rol de PostgreSQL creado para \texttt{mes-history-mcp}, con permiso de \texttt{SELECT} únicamente sobre las trece tablas que
-necesitan sus Tools y su Resource (\texttt{run}, \texttt{statehistory}, \texttt{statereason},
-\texttt{node}, \texttt{workorder}, \texttt{schedule}, \texttt{productcode},
-\texttt{productcodenode}, \texttt{standardrate}, \texttt{counthistory}, \texttt{counttag},
-\texttt{counttype} y \texttt{stateprocess}) y sin ningún permiso de escritura. La tabla
-\texttt{audit\_events}, el registro de auditoría del propio MES, queda fuera del alcance: no
-tiene \texttt{COMMENT ON}, el rol de conexión no tiene \texttt{SELECT} sobre ella y ninguna
-operación del servidor la consulta. Esta exclusión se verificó contra la base real: una
-consulta del rol de conexión sobre \texttt{audit\_events} devuelve un error de permiso
+El acceso a \texttt{mes\_core} se hace con un rol de PostgreSQL creado para \texttt{mes-history-mcp}, con permiso de \texttt{SELECT} únicamente sobre las tablas que
+necesitan sus Tools y su Resource (las seis principales de la Tabla~\ref{tab:tools_historico},
+\texttt{run}, \texttt{schedule}, \texttt{workorder}, \texttt{statehistory},
+\texttt{counthistory} y \texttt{standardrate}, junto con sus tablas auxiliares de catálogo) y
+sin ningún permiso de escritura. El registro de auditoría del propio MES queda fuera del
+alcance: no está documentado con \texttt{COMMENT ON}, el rol de conexión no tiene
+\texttt{SELECT} sobre él y ninguna operación del servidor lo consulta. Esta exclusión se
+verificó contra la base real: una consulta del rol de conexión sobre ese registro devuelve un error de permiso
 denegado, igual que cualquier intento de escritura (por ejemplo, un \texttt{DELETE}) sobre las
 tablas permitidas.
 
 \texttt{query\_table} es la Tool más flexible de las seis y por eso concentra la mayoría de las
-restricciones adicionales. El parámetro \texttt{table} solo admite una de las trece tablas en
-alcance (\texttt{audit\_events} se rechaza explícitamente aunque se pida por nombre), y los
+restricciones adicionales. El parámetro \texttt{table} solo admite una de las tablas en
+alcance (el registro de auditoría se rechaza explícitamente aunque se pida por nombre), y los
 filtros se validan columna por columna contra el esquema real de esa tabla antes de construir
 la consulta, en vez de aceptarse como texto libre. Los nombres de tabla y de columna se arman
 como identificadores parametrizados, nunca por interpolación de cadenas, y el número de filas
@@ -444,7 +441,7 @@ Elaboración propia.}
 El glosario de la Sección~\ref{contextualizacionmodelouns} le indica al LLM cuándo una pregunta es histórica, pero una vez que la dirige a \texttt{mes-history-mcp} el modelo todavía necesita saber qué tablas de \texttt{mes\_core} existen, qué columnas tiene cada una y cómo se relacionan, para elegir la Tool correcta o armar los parámetros de \texttt{query\_table}. Ninguna de las seis Tools de la Tabla~\ref{tab:tools_historico} le da esa información, porque
 todas suponen que el LLM ya sabe qué tabla o combinación de tablas necesita.
 
-Esa orientación la entrega el Resource \texttt{mes-history://schema}, bajo el mismo criterio de la Sección~\ref{disenotoolsresources}: no recibe parámetros y su función es dar contexto de referencia. Expone el catálogo de las trece tablas en alcance, con sus columnas, tipos, documentación y unidad tomadas del \texttt{COMMENT ON} de cada una, más las relaciones entre tablas que usan los \textit{JOIN} de las Tools. El glosario de \texttt{uns-mcp} es prosa en español para que el LLM entienda el vocabulario de la planta; este Resource, en cambio, es un documento estructurado para que entienda la forma del esquema relacional.
+Esa orientación la entrega el Resource \texttt{mes-history://schema}, bajo el mismo criterio de la Sección~\ref{disenotoolsresources}: no recibe parámetros y su función es dar contexto de referencia. Expone el catálogo de las tablas en alcance, con sus columnas, tipos, documentación y unidad tomadas del \texttt{COMMENT ON} de cada una, más las relaciones entre tablas que usan los \textit{JOIN} de las Tools. El glosario de \texttt{uns-mcp} es prosa en español para que el LLM entienda el vocabulario de la planta; este Resource, en cambio, es un documento estructurado para que entienda la forma del esquema relacional.
 
 La validación confirmó que \texttt{resources/list} devuelve \texttt{mes-history://schema} y que \texttt{resources/read} entrega el catálogo de las
 tablas, con sus columnas, documentación y relaciones. La Figura~\ref{fig:resource_schema} muestra \texttt{mes-history://schema}
